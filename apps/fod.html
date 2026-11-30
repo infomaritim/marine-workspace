@@ -5,13 +5,9 @@
 <script src="../assets/config.js?v=4"></script>
 <script src="../assets/gas-bridge.js?v=4" data-app="fod"></script>
 
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1">
-
-<title>
-Forecaster on Duty — Task Management
-</title>
+<title>Forecaster on Duty — Task Management</title>
 
 <link rel="preconnect" href="https://docs.google.com">
 <link rel="preconnect" href="https://ssl.gstatic.com">
@@ -26,11 +22,7 @@ body {
   padding: 0;
   background: #f4f7fb;
   color: #1f2937;
-  font-family:
-    Inter,
-    Arial,
-    Helvetica,
-    sans-serif;
+  font-family: Inter, Arial, Helvetica, sans-serif;
 }
 
 .container {
@@ -38,37 +30,15 @@ body {
   margin: 24px auto 40px;
 }
 
-
- 
-
 .title-box {
-
-  background:
-    linear-gradient(
-      135deg,
-      #062a52 0%,
-      #0a4590 58%,
-      #0b5cbf 100%
-    );
-
+  background: linear-gradient(135deg, #062a52 0%, #0a4590 58%, #0b5cbf 100%);
   color: white;
-
   border-radius: 16px;
-
   padding: 20px 26px 22px;
-
-   
-  box-shadow:
-    inset 0 -4px 0 #309900,
-    0 8px 22px
-    rgba(6, 42, 82, 0.20);
-
+  box-shadow: inset 0 -4px 0 #309900, 0 8px 22px rgba(6, 42, 82, 0.20);
   display: flex;
-
   align-items: center;
-
   gap: 16px;
-
   margin-bottom: 18px;
 }
 
@@ -84,340 +54,188 @@ body {
 }
 
 .title-icon {
-
   width: 58px;
   height: 58px;
-
   padding: 6px;
-
   border-radius: 14px;
-
   background: #ffffff;
-
   box-shadow: 0 2px 8px rgba(0,0,0,.18);
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   flex-shrink: 0;
 }
 
 .title-text h1 {
-
   margin: 0;
-
   font-size: 25px;
-
   line-height: 1.2;
-
   font-weight: 750;
 }
 
 .title-text p {
-
   margin: 5px 0 0;
-
   font-size: 13px;
-
   opacity: .90;
 }
 
-
- 
-
 .top-panel {
-
   background: white;
-
   border: 1px solid #e5e7eb;
-
   border-radius: 16px;
-
   padding: 16px 18px;
-
-  box-shadow:
-    0 4px 15px
-    rgba(15,23,42,.05);
-
+  box-shadow: 0 4px 15px rgba(15,23,42,.05);
   margin-bottom: 16px;
 }
 
 .top-row {
-
   display: grid;
-
-  grid-template-columns:
-    auto 1fr auto;
-
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-
   gap: 20px;
 }
 
-
- 
-
 .date-control {
-
   display: flex;
-
   align-items: center;
-
   gap: 8px;
 }
 
 .date-button {
-
-  border:
-    1px solid #d8e0ea;
-
+  border: 1px solid #d8e0ea;
   background: #f8fafc;
-
   width: 38px;
   height: 36px;
-
   border-radius: 10px;
-
   cursor: pointer;
-
   font-size: 18px;
 }
 
 .date-button:hover {
-
   background: #eef5fb;
-
   border-color: #9fc7e5;
 }
 
 .date-display {
-
   min-width: 190px;
-
   text-align: center;
-
   font-weight: 700;
-
   color: #0f3f67;
-
   font-size: 15px;
 }
-
-
- 
 
 .progress-wrapper {
   min-width: 0;
 }
 
 .progress-title-row {
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   margin-bottom: 7px;
 }
 
 .progress-title {
-
   font-size: 12px;
-
   font-weight: 700;
-
   color: #64748b;
-
   text-transform: uppercase;
-
   letter-spacing: .7px;
 }
 
 .progress-percent {
-
   font-size: 14px;
-
   font-weight: 800;
 }
 
 .progress-track {
-
   width: 100%;
-
   height: 10px;
-
   border-radius: 99px;
-
   background: #e5e7eb;
-
   overflow: hidden;
 }
 
 .progress-bar {
-
   height: 100%;
-
   width: 0%;
-
   border-radius: 99px;
-
-  transition:
-    width .3s ease,
-    background .3s ease;
-
+  transition: width .3s ease, background .3s ease;
   background: #f59e0b;
 }
 
-.progress-bar.green {
-  background: #16a34a;
-}
-
-.progress-bar.yellow {
-  background: #f59e0b;
-}
-
-.progress-bar.red {
-  background: #dc2626;
-}
-
-
- 
+.progress-bar.green { background: #16a34a; }
+.progress-bar.yellow { background: #f59e0b; }
+.progress-bar.red { background: #dc2626; }
 
 .save-status {
-
   font-size: 12px;
-
   min-width: 150px;
-
   text-align: right;
-
   color: #64748b;
-
   font-weight: 650;
-
   white-space: nowrap;
-
   opacity: 1;
 }
 
-.save-status.saving {
-  color: #2563eb;
-}
-
-.save-status.saved {
-  color: #16a34a;
-}
-
-.save-status.failed {
-  color: #dc2626;
-}
-
-
- 
+.save-status.saving { color: #2563eb; }
+.save-status.saved { color: #16a34a; }
+.save-status.failed { color: #dc2626; }
 
 .reminder-box {
-
   margin-top: 15px;
-
   border-radius: 15px;
-
-  border:
-    1px solid #f3c969;
-
-  background:
-    linear-gradient(
-      135deg,
-      #fffaf0,
-      #fffdf7
-    );
-
+  border: 1px solid #f3c969;
+  background: linear-gradient(135deg, #fffaf0, #fffdf7);
   overflow: hidden;
-
-  box-shadow:
-    0 3px 10px
-    rgba(146,93,0,.05);
+  box-shadow: 0 3px 10px rgba(146,93,0,.05);
 }
 
 .reminder-header {
-
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   padding: 12px 15px;
-
   background: #fff4d6;
-
-  border-bottom:
-    1px solid #f3d78d;
+  border-bottom: 1px solid #f3d78d;
 }
 
 .reminder-icon {
-
   width: 34px;
   height: 34px;
-
   border-radius: 10px;
-
   display: flex;
-
   align-items: center;
   justify-content: center;
-
   background: #f59e0b;
-
   color: white;
-
   font-size: 17px;
-
   flex-shrink: 0;
 }
 
 .reminder-title {
-
   font-size: 14px;
-
   font-weight: 900;
-
   color: #854d0e;
 }
 
 .reminder-subtitle {
-
   font-size: 11px;
-
   color: #a16207;
-
   margin-top: 2px;
 }
 
 .reminder-input {
-
   width: 100%;
-
   min-height: 68px;
-
   resize: vertical;
-
   border: 0;
-
   outline: none;
-
   background: transparent;
-
   padding: 13px 15px 15px;
-
   font-family: inherit;
-
   font-size: 13px;
-
   color: #374151;
-
   line-height: 1.5;
   font-weight: 700 !important;
 }
@@ -426,121 +244,68 @@ body {
   color: #b49a68;
 }
 
-
- 
-
 .filter-row {
-
   display: flex;
-
   align-items: center;
-
   gap: 10px;
-
   margin: 16px 0 18px;
 }
 
 .filter-label {
-
   font-size: 12px;
-
   font-weight: 800;
-
   color: #0f4f7a;
-
   background: #eaf5fc;
-
   border: 1px solid #c7e2f4;
-
   border-radius: 999px;
-
   padding: 8px 13px;
-
   white-space: nowrap;
 }
 
 .filter-select {
-
-  border:
-    1px solid #d5dde7;
-
+  border: 1px solid #d5dde7;
   background: white;
-
   border-radius: 9px;
-
   padding: 8px 12px;
-
   font-family: inherit;
-
   font-size: 13px;
-
   color: #334155;
-
   outline: none;
-
   cursor: pointer;
 }
 
-
- 
-
 .loading {
-
   background: white;
-
   border-radius: 16px;
-
-  border:
-    1px solid #e5e7eb;
-
+  border: 1px solid #e5e7eb;
   padding: 35px;
-
   text-align: center;
-
   color: #64748b;
-
   font-size: 13px;
 }
 
 .loading-dot {
-
   display: inline-block;
-
   width: 8px;
   height: 8px;
-
   border-radius: 50%;
-
   background: #0072bc;
-
   margin-right: 7px;
-
   animation: pulse 1s infinite;
 }
 
 @keyframes pulse {
-
-  0%,100% {
-    opacity: .3;
-  }
-
-  50% {
-    opacity: 1;
-  }
+  0%,100% { opacity: .3; }
+  50% { opacity: 1; }
 }
 
-
- 
-
 .dashboard-grid {
-
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
 .dashboard-row {
-
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -548,75 +313,29 @@ body {
 }
 
 .dinas-card {
-
   border-radius: 16px;
-
   border: 1px solid;
-
   overflow: hidden;
-
-  box-shadow:
-    0 5px 16px
-    rgba(15,23,42,.05);
-
+  box-shadow: 0 5px 16px rgba(15,23,42,.05);
   min-width: 0;
 }
 
- 
-
-.ps1 {
-  background: #f0f7ff;
-  border-color: #c5def5;
-}
-
-.ps2 {
-  background: #f1faf5;
-  border-color: #c7e7d2;
-}
-
-.ps3 {
-  background: #f7f2ff;
-  border-color: #dcccf5;
-}
-
-.pf1 {
-  background: #fff7ed;
-  border-color: #f2d4b2;
-}
-
-.pf2 {
-  background: #effbfc;
-  border-color: #c5e8eb;
-}
-
-.ma {
-  background: #fffbed;
-  border-color: #eadca8;
-}
-
-.mb {
-  background: #fff2f7;
-  border-color: #eccbd9;
-}
-
-
- 
+.ps1 { background: #f0f7ff; border-color: #c5def5; }
+.ps2 { background: #f1faf5; border-color: #c7e7d2; }
+.ps3 { background: #f7f2ff; border-color: #dcccf5; }
+.pf1 { background: #fff7ed; border-color: #f2d4b2; }
+.pf2 { background: #effbfc; border-color: #c5e8eb; }
+.ma { background: #fffbed; border-color: #eadca8; }
+.mb { background: #fff2f7; border-color: #eccbd9; }
+.reguler { background: #f4f6f8; border-color: #d5dde7; }
 
 .card-header {
-
   padding: 13px 14px;
-
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
   gap: 12px;
-
-  border-bottom:
-    1px solid
-    rgba(100,116,139,.13);
+  border-bottom: 1px solid rgba(100,116,139,.13);
 }
 
 .dinas-title-wrap {
@@ -656,51 +375,29 @@ body {
 }
 
 .card-title {
-
   font-size: 16px;
-
   font-weight: 800;
-
   color: #24364a;
-
   white-space: nowrap;
-
   overflow: hidden;
-
   text-overflow: ellipsis;
 }
 
 .fod-select {
-
   min-width: 145px;
-
   max-width: 190px;
-
-  border:
-    1px solid #cbd5e1;
-
-  background:
-    rgba(255,255,255,.85);
-
+  border: 1px solid #cbd5e1;
+  background: rgba(255,255,255,.85);
   border-radius: 9px;
-
   padding: 7px 10px;
-
   color: #334155;
-
   font-family: inherit;
-
   font-size: 12px;
-
   font-weight: 600;
-
   outline: none;
-
   cursor: pointer;
-
   flex-shrink: 0;
 }
-
 
 .pj-fod-selects {
   display: flex;
@@ -714,32 +411,16 @@ body {
   max-width: 120px;
 }
 
- 
-
 .task-head {
-
   display: grid;
-
-  grid-template-columns:
-    minmax(0,1fr) 150px;
-
+  grid-template-columns: minmax(0,1fr) 150px;
   padding: 8px 14px;
-
-  background:
-    rgba(255,255,255,.45);
-
-  border-bottom:
-    1px solid
-    rgba(100,116,139,.10);
-
+  background: rgba(255,255,255,.45);
+  border-bottom: 1px solid rgba(100,116,139,.10);
   color: #64748b;
-
   font-size: 10px;
-
   font-weight: 800;
-
   letter-spacing: .8px;
-
   text-transform: uppercase;
 }
 
@@ -748,24 +429,13 @@ body {
 }
 
 .task-row {
-
   display: grid;
-
-  grid-template-columns:
-    minmax(0,1fr) 150px;
-
+  grid-template-columns: minmax(0,1fr) 150px;
   align-items: center;
-
   min-height: 48px;
-
   padding: 7px 14px;
-
-  border-bottom:
-    1px solid
-    rgba(100,116,139,.10);
-
-  background:
-    rgba(255,255,255,.18);
+  border-bottom: 1px solid rgba(100,116,139,.10);
+  background: rgba(255,255,255,.18);
 }
 
 .task-row:last-child {
@@ -773,178 +443,87 @@ body {
 }
 
 .task-name {
-
   font-size: 12px;
-
   line-height: 1.45;
-
   color: #334155;
-
   padding-right: 15px;
 }
 
-
- 
-
 .status-select {
-
   width: 100%;
-
   border-radius: 8px;
-
   padding: 7px 9px;
-
   font-family: inherit;
-
   font-size: 11px;
-
   font-weight: 700;
-
   text-align: center;
-
   outline: none;
-
   cursor: pointer;
-
-  border:
-    1px solid transparent;
-
-  transition:
-    background .15s ease,
-    color .15s ease,
-    border-color .15s ease;
+  border: 1px solid transparent;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 
-.status-select.done {
-
-  background: #dcfce7;
-
-  color: #166534;
-
-  border-color: #bbf7d0;
-}
-
-.status-select.always-on {
-
-  background: #dbeafe;
-
-  color: #1d4ed8;
-
-  border-color: #bfdbfe;
-}
-
-.status-select.diluar-jadwal {
-
-  background: #fef3c7;
-
-  color: #92400e;
-
-  border-color: #fde68a;
-}
-
-.status-select.bermasalah {
-
-  background: #fee2e2;
-
-  color: #b91c1c;
-
-  border-color: #fecaca;
-}
-
-.status-select.pending {
-
-  background: #f8fafc;
-
-  color: #64748b;
-
-  border-color: #cbd5e1;
-}
-
-
- 
+.status-select.done { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+.status-select.always-on { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+.status-select.diluar-jadwal { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+.status-select.bermasalah { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+.status-select.pending { background: #f8fafc; color: #64748b; border-color: #cbd5e1; }
 
 .quote-card {
-
   border-radius: 16px;
-
   border: 1px solid #cfe0f0;
-
   overflow: hidden;
-
   background: linear-gradient(135deg, #f7fbff, #eef7fd);
-
-  box-shadow:
-    0 5px 16px
-    rgba(15,23,42,.05);
-
+  box-shadow: 0 5px 16px rgba(15,23,42,.05);
   min-width: 0;
-
   height: 100%;
-
   display: flex;
   flex-direction: column;
 }
 
 .quote-header {
-
   display: flex;
   align-items: center;
   gap: 10px;
-
   padding: 13px 14px;
-
   background: rgba(255,255,255,.42);
-
   border-bottom: 1px solid rgba(100,116,139,.13);
 }
 
 .quote-icon {
-
   width: 34px;
   height: 34px;
-
   border-radius: 10px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: #0072bc;
   color: white;
-
   font-size: 17px;
   flex-shrink: 0;
 }
 
 .quote-title {
-
   font-size: 15px;
   font-weight: 800;
   color: #23425c;
 }
 
 .quote-subtitle {
-
   margin-top: 2px;
   font-size: 11px;
   color: #64809a;
 }
 
 .quote-input {
-
   width: 100%;
   flex: 1;
-
   min-height: 150px;
-
   resize: none;
   border: 0;
   outline: none;
-
   background: transparent;
-
   padding: 20px 20px 22px;
-
   font-family: inherit;
   font-size: 21px;
   font-style: italic;
@@ -960,23 +539,13 @@ body {
 }
 
 .reminder-note {
-
   margin-top: 7px;
-
   padding: 0 2px 2px;
-
   font-size: 10px;
-
   line-height: 1.45;
-
   color: #92400e;
-
   opacity: .82;
 }
-
-
-
- 
 
 .archive-panel {
   margin-top: 28px;
@@ -1066,17 +635,9 @@ body {
   color: #64748b;
 }
 
-.archive-status.ok {
-  color: #166534;
-}
-
-.archive-status.warn {
-  color: #92400e;
-}
-
-.archive-status.error {
-  color: #b91c1c;
-}
+.archive-status.ok { color: #166534; }
+.archive-status.warn { color: #92400e; }
+.archive-status.error { color: #b91c1c; }
 
 .archive-modal {
   position: fixed;
@@ -1127,12 +688,9 @@ body {
   margin-top: 14px;
 }
 
- 
-
 .task-head.editable,
 .task-row.editable {
-  grid-template-columns:
-    minmax(0,1fr) 150px 30px;
+  grid-template-columns: minmax(0,1fr) 150px 30px;
 }
 
 .task-del {
@@ -1305,12 +863,9 @@ body {
 @media (max-width: 620px) {
   .task-head.editable,
   .task-row.editable {
-    grid-template-columns:
-      minmax(0,1fr) 125px 28px;
+    grid-template-columns: minmax(0,1fr) 125px 28px;
   }
 }
-
- 
 
 .task-row.editable .task-name {
   cursor: grab;
@@ -1335,39 +890,23 @@ body.task-dragging * {
   box-shadow: 0 8px 22px rgba(15,23,42,.18);
 }
 
- 
-
 .empty {
-
   padding: 30px;
-
   text-align: center;
-
   color: #94a3b8;
-
   font-size: 12px;
 }
 
 .error-box {
-
   background: #fff1f2;
-
-  border:
-    1px solid #fecdd3;
-
+  border: 1px solid #fecdd3;
   color: #be123c;
-
   border-radius: 14px;
-
   padding: 16px;
-
   font-size: 13px;
-
   line-height: 1.5;
 }
 
-
- 
 .monitoring-workspace.swh-direct .monitoring-toolbar {
   display: none;
 }
@@ -1375,6 +914,7 @@ body.task-dragging * {
 .monitoring-workspace.swh-direct .monitoring-frame-wrap {
   height: 100vh;
   min-height: 650px;
+  overflow-y: auto;
 }
 
 .monitoring-workspace.swh-direct .monitoring-frame-swh {
@@ -1404,11 +944,42 @@ body.task-dragging * {
 }
 
  
+.gif-page {
+  --navy: #0B2E4F;
+  --teal: #0E7C86;
+  --amber: #E9A21B;
+  --amber-soft: #FBEED0;
+  --paper: #F3F7FA;
+  --ink: #102232;
+  --muted: #51667A;
+  --line: #D5E0E8;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100%;
+}
+.gif-page main { max-width: 760px; margin: 0 auto; padding: 32px 24px 56px; }
+.gif-page h1 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+.gif-page .lead { margin: 0 0 22px; color: var(--muted); }
+.gif-page .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+.gif-page .card h2 { margin: 0 0 10px; font-size: 1.02rem; font-weight: 700; }
+.gif-page .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; border-left: 5px solid var(--teal); }
+.gif-page .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px; }
+.gif-page .btn:hover { background: #0b6a73; }
+.gif-page .btn:focus-visible { outline: 3px solid #2B7BE4; outline-offset: 2px; }
+.gif-page .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gif-page .cta small { color: var(--muted); flex: 1 1 220px; }
+.gif-page ol { margin: 0; padding-left: 1.2rem; }
+.gif-page li { margin: 6px 0; }
+.gif-page code { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .88em; }
+.gif-page .note { background: var(--amber-soft); border-left: 5px solid var(--amber); border-radius: 10px; padding: 12px 16px; font-size: .92rem; }
+.gif-page .note b { display: block; margin-bottom: 2px; }
+.gif-page .note ul { margin: 8px 0 0; padding-left: 1.2rem; color: var(--muted); }
 
 @media (max-width: 900px) {
 
   .top-row {
-
     grid-template-columns: 1fr;
     gap: 12px;
   }
@@ -1422,28 +993,21 @@ body.task-dragging * {
   }
 }
 
-
 @media (max-width: 620px) {
 
   .container {
-
     width: 94%;
-
     margin-top: 12px;
   }
 
   .title-box {
-
     padding: 17px;
-
     border-radius: 15px;
   }
 
   .title-icon {
-
     width: 46px;
     height: 46px;
-
     padding: 5px;
   }
 
@@ -1456,24 +1020,18 @@ body.task-dragging * {
   }
 
   .card-header {
-
     align-items: flex-start;
-
     flex-direction: column;
   }
 
   .fod-select {
-
-width: 100%;
-
+    width: 100%;
     max-width: none;
   }
 
   .task-head,
   .task-row {
-
-    grid-template-columns:
-      minmax(0,1fr) 125px;
+    grid-template-columns: minmax(0,1fr) 125px;
   }
 
   .quote-input {
@@ -1482,20 +1040,14 @@ width: 100%;
   }
 
   .date-control {
-
     justify-content: space-between;
   }
 
   .date-display {
-
     min-width: auto;
-
     flex: 1;
   }
 }
-
-
- 
 
 .app-shell {
   display: flex;
@@ -1518,7 +1070,6 @@ width: 100%;
   transition: width .20s ease, flex-basis .20s ease, padding .20s ease;
 }
 
- 
 @media (min-width: 801px) {
   .app-sidebar:hover {
     width: 210px;
@@ -1567,13 +1118,8 @@ width: 100%;
   transition: opacity .15s ease;
 }
 
-.sidebar-brand-short {
-  display: inline;
-}
-
-.sidebar-brand-full {
-  display: none;
-}
+.sidebar-brand-short { display: inline; }
+.sidebar-brand-full { display: none; }
 
 .app-sidebar.expanded .sidebar-brand {
   padding-left: 9px;
@@ -1581,13 +1127,8 @@ width: 100%;
   text-align: left;
 }
 
-.app-sidebar.expanded .sidebar-brand-short {
-  display: none;
-}
-
-.app-sidebar.expanded .sidebar-brand-full {
-  display: inline;
-}
+.app-sidebar.expanded .sidebar-brand-short { display: none; }
+.app-sidebar.expanded .sidebar-brand-full { display: inline; }
 
 .sidebar-brand-title {
   font-size: 13px;
@@ -1670,7 +1211,6 @@ width: 100%;
   background: rgba(255,255,255,.13);
   border-color: rgba(255,255,255,.10);
   color: white;
-   
   box-shadow: inset 3px 0 0 #4fb82a;
 }
 
@@ -1703,7 +1243,6 @@ width: 100%;
   stroke-linejoin: round;
 }
 
- 
 .sidebar-logo-tile {
   display: inline-block;
   width: 34px;
@@ -1803,7 +1342,6 @@ width: 100%;
   transform-origin: top left;
 }
 
- 
 .monitoring-frame-mfstudio {
   width: 153.846154%;
   height: 153.846154%;
@@ -1811,12 +1349,10 @@ width: 100%;
   transform-origin: top left;
 }
 
- 
 .monitoring-workspace.rekap-direct .monitoring-toolbar {
   display: none;
 }
 
- 
 .monitoring-workspace.rekap-direct .monitoring-frame {
   width: 133.333333%;
   height: 133.333333%;
@@ -1935,8 +1471,6 @@ width: 100%;
   }
 }
 
-
- 
 .date-control { position: relative; }
 .date-display { cursor: pointer; user-select: none; }
 .date-display::after { content: " \25BE"; font-size: 11px; opacity: .6; }
@@ -2100,7 +1634,6 @@ width: 100%;
 
       </button>
 
-
       <button
         id="menuGIFGenerator"
         class="sidebar-menu-button"
@@ -2122,9 +1655,6 @@ width: 100%;
 
 <div class="container">
 
-
-
-
 <div class="title-box">
 
   <div class="title-icon">
@@ -2144,9 +1674,6 @@ width: 100%;
   </div>
 
 </div>
-
-
-
 
 <div class="top-panel">
 
@@ -2177,7 +1704,6 @@ width: 100%;
 
     </div>
 
-
     <div class="progress-wrapper">
 
       <div class="progress-title-row">
@@ -2205,16 +1731,12 @@ width: 100%;
 
     </div>
 
-
     <div
       id="saveStatus"
       class="save-status">
     </div>
 
   </div>
-
-
-  
 
   <div class="reminder-box">
 
@@ -2252,9 +1774,6 @@ width: 100%;
 
 </div>
 
-
-
-
 <div class="filter-row">
 
   <div class="filter-label">
@@ -2277,7 +1796,7 @@ width: 100%;
     <option value="PF2">PF2</option>
     <option value="MA">MA</option>
     <option value="MB">MB</option>
-    <option value="PJ">Reguler</option>
+    <option value="Reguler">Reguler</option>
   </select>
   <select
     id="fodFilter"
@@ -2288,7 +1807,6 @@ width: 100%;
   </select>
 
 </div>
-
 
 <div id="content">
 
@@ -2301,9 +1819,6 @@ width: 100%;
   </div>
 
 </div>
-
-
-
 
 <details class="archive-panel">
 
@@ -2362,9 +1877,6 @@ width: 100%;
 
 </details>
 
-
-
-
 <details class="archive-panel master-panel">
 
   <summary>
@@ -2397,9 +1909,6 @@ width: 100%;
   </div>
 
 </details>
-
-
-
 
 <div
   id="archiveDeleteModal"
@@ -2444,7 +1953,6 @@ width: 100%;
 
 </div>
 
-
 </div>
 
     </div>
@@ -2488,9 +1996,6 @@ width: 100%;
   </main>
 
 </div>
-
-
-
 
 <div
   id="addTaskModal"
@@ -2635,9 +2140,6 @@ width: 100%;
 
 </div>
 
-
-
-
 <div
   id="deleteTaskModal"
   class="archive-modal"
@@ -2681,12 +2183,7 @@ width: 100%;
 
 </div>
 
-
 <script>
-
-
-
-
 
 const MONITORING_CONFIG = {
   synergie: {
@@ -2736,8 +2233,51 @@ const MONITORING_CONFIG = {
   }
 };
 
-const SWH_GENERATOR_URL =
-  'https://script.google.com/macros/s/AKfycbw_AgBS8Di9iYxFpQneQ5CpVXmY_wao8qDxDx8qnOsgPXNDqPKUKN5HHPhar8pggM-rog/exec';
+
+
+const GIF_GENERATOR_DOWNLOAD_URL =
+  'https://drive.google.com/file/d/17eu3w1bxOmJMBpbjqNVidU0xjnvG-rB7/view?usp=sharing';
+
+const GIF_GENERATOR_HTML = `
+<div class="gif-page"><main>
+  <h1>GIF Generator</h1>
+  <p class="lead">Unduh dan buat animasi GIF, MP4, serta paket gambar prakiraan maritim BMKG (CAWO, INAWAVES, dan PRAKSAR) secara lokal di komputer Anda.</p>
+
+  <section class="card cta" aria-label="Unduh aplikasi">
+    <a class="btn" href="${GIF_GENERATOR_DOWNLOAD_URL}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Unduh GIF-Generator.exe
+    </a>
+    <small>Aplikasi Windows standalone, sekitar 11,5 MB. Tidak perlu memasang Python.</small>
+  </section>
+
+  <section class="card">
+    <h2>Cara menggunakan</h2>
+    <ol>
+      <li>Unduh file <code>GIF-Generator.exe</code> dari Google Drive lewat tombol di atas, lalu klik dua kali.</li>
+      <li>Jika Windows menampilkan peringatan "Windows protected your PC", klik <b>More info</b> lalu <b>Run anyway</b>. Peringatan ini muncul karena aplikasi internal belum ditandatangani.</li>
+      <li>Browser terbuka otomatis. Jika tidak, klik tombol di bawah.</li>
+      <li>Aplikasi menutup sendiri setelah tab browser ditutup dan tidak ada unduhan yang berjalan.</li>
+    </ol>
+    <p style="margin:14px 0 0"><a class="btn" href="http://127.0.0.1:8000" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>
+      Buka GIF Generator</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Mengapa harus diunduh?</h2>
+    <p style="margin:0;color:var(--muted)">Server <code>maritim.bmkg.go.id</code> memblokir akses dari Google Apps Script dan tidak mengizinkan CORS langsung dari halaman web. Aplikasi ini menjalankan server kecil di komputer Anda (<code>127.0.0.1:8000</code>) untuk mengunduh gambar langsung dari BMKG, sedangkan tampilannya tetap berupa halaman web.</p>
+  </section>
+
+  <div class="note" role="note">
+    <b>Tidak terbuka?</b>
+    Muncul "tidak dapat dihubungi" berarti aplikasinya belum berjalan. Jalankan dulu file <code>GIF-Generator.exe</code>, lalu klik tombol lagi.
+    <ul>
+      <li>Komputer harus terhubung ke internet dan bisa mengakses <code>maritim.bmkg.go.id</code>.</li>
+      <li>Jika port <code>8000</code> sedang dipakai aplikasi lain, aplikasi otomatis membuka browser di port lain yang kosong.</li>
+    </ul>
+  </div>
+</main></div>`;
 
 const PPT_BRIEFING_URL =
   'https://docs.google.com/presentation/d/19bSiu_AYQqIF3rI4JnlODNpfbVD-F4Mi/edit?usp=sharing&ouid=117535660510936955251&rtpof=true&sd=true';
@@ -2767,8 +2307,6 @@ let workspaceRequestId = 0;
 
 function showWorkspace(workspace) {
 
-  
-  
   const requestId = ++workspaceRequestId;
 
   const taskWorkspace =
@@ -2803,7 +2341,6 @@ function showWorkspace(workspace) {
 
   const isuMenu =
     document.getElementById('menuLogbookIsu');
-
 
   const swhGeneratorMenu =
     document.getElementById('menuGIFGenerator');
@@ -2845,8 +2382,6 @@ function showWorkspace(workspace) {
   taskWorkspace.style.display = 'none';
   monitoringWorkspace.style.display = 'block';
 
-  
-  
   if (!monitoringLoaded[workspace]) {
     setMonitoringMessage(`
       <div class="monitoring-loading">
@@ -2891,7 +2426,6 @@ function showWorkspace(workspace) {
       workspace === 'marineGuidance' ? 'inline-block' : 'none';
   }
 
-
   if (workspace === 'synergie') {
     synergieMenu.classList.add('active');
   } else if (workspace === 'upt') {
@@ -2916,8 +2450,6 @@ function showWorkspace(workspace) {
   document.getElementById('monitoringTitle').textContent =
     config.title;
 
-  
-  
   if (monitoringLoaded[workspace]) {
     renderMonitoring(workspace, monitoringLoaded[workspace]);
     recheckLatestSheet(workspace);
@@ -2929,20 +2461,15 @@ function showWorkspace(workspace) {
   }
 }
 
-
-
-
 const monitoringFrames = {};
 let monitoringPrefetchStarted = false;
 
 const MONITORING_DIRECT_URLS = {
-  swhGenerator: SWH_GENERATOR_URL,
   marineGuidance: MARINE_GUIDANCE_EMBED_URL,
   rekapKapal: REKAP_KAPAL_DIRECT_URL,
   bencanaMaritim: LOGBOOK_BENCANA_URL,
   isuMaritim: LOGBOOK_ISU_URL
 };
-
 
 function hideMonitoringFrames() {
 
@@ -2950,7 +2477,6 @@ function hideMonitoringFrames() {
     monitoringFrames[key].style.display = 'none';
   });
 }
-
 
 function dropMonitoringFrame(workspace) {
 
@@ -2962,7 +2488,6 @@ function dropMonitoringFrame(workspace) {
 
   delete monitoringFrames[workspace];
 }
-
 
 function setMonitoringMessage(html) {
 
@@ -2978,11 +2503,9 @@ function setMonitoringMessage(html) {
     content.insertBefore(el, content.firstChild);
   }
 
-   
   el.style.display = 'contents';
   el.innerHTML = html;
 }
-
 
 function hideMonitoringMessage() {
 
@@ -2993,7 +2516,6 @@ function hideMonitoringMessage() {
     el.innerHTML = '';
   }
 }
-
 
 function showMonitoringFrame(workspace, url, extraClass, title) {
 
@@ -3032,12 +2554,18 @@ function showMonitoringFrame(workspace, url, extraClass, title) {
   frame.style.display = '';
 }
 
-
 function renderMonitoring(workspace, result) {
 
   const config = MONITORING_CONFIG[workspace];
 
   if (!config || currentWorkspace !== workspace) {
+    return;
+  }
+
+  /* GIF Generator: tampilkan halaman unduh aplikasi (bukan iframe) */
+  if (workspace === 'swhGenerator') {
+    hideMonitoringFrames();
+    setMonitoringMessage(GIF_GENERATOR_HTML);
     return;
   }
 
@@ -3047,9 +2575,6 @@ function renderMonitoring(workspace, result) {
   if (workspace === 'marineGuidance') {
     url = MARINE_GUIDANCE_EMBED_URL;
     extraClass = 'monitoring-frame-marine-guidance';
-  } else if (workspace === 'swhGenerator') {
-    url = SWH_GENERATOR_URL;
-    extraClass = 'monitoring-frame-swh';
   } else if (workspace === 'mfstudio') {
     extraClass = 'monitoring-frame-mfstudio';
   }
@@ -3073,11 +2598,7 @@ function openMarineGuidanceEdit() {
   );
 }
 
-
-
 const monitoringCheckedAt = {};
-
-
 
 function recheckLatestSheet(workspace) {
 
@@ -3108,6 +2629,16 @@ function recheckLatestSheet(workspace) {
 }
 
 function loadMonitoring(workspace, silent) {
+
+  if (workspace === 'swhGenerator') {
+
+    monitoringLoaded[workspace] = { success: true };
+    monitoringLoading[workspace] = false;
+
+    renderMonitoring(workspace, monitoringLoaded[workspace]);
+
+    return;
+  }
 
   if (MONITORING_DIRECT_URLS[workspace]) {
 
@@ -3189,8 +2720,6 @@ function loadMonitoring(workspace, silent) {
     );
 }
 
-
- 
 function prefetchMonitoring() {
 
   if (monitoringPrefetchStarted) {
@@ -3213,7 +2742,6 @@ function prefetchMonitoring() {
     }, i * 600);
   });
 }
-
 
 function openBriefing() {
   window.open(
@@ -3319,7 +2847,6 @@ function refreshMonitoring() {
     );
 }
 
-
 function showMonitoringError(message) {
 
   setMonitoringMessage(`
@@ -3335,10 +2862,6 @@ function showMonitoringError(message) {
   `);
 }
 
-
-
-
-
 let dashboardData = null;
 
 let currentDate = '';
@@ -3349,11 +2872,6 @@ let saveTimers = {};
 
 let saveSequences = {};
 
-
-
-
-
-
 document.addEventListener(
   'DOMContentLoaded',
   function() {
@@ -3363,17 +2881,12 @@ document.addEventListener(
     startRolloverWatch();
     initTaskDrag();
 
-     
     currentDate = '';
 
     loadDashboard();
 
   }
 );
-
-
-
-
 
 function loadDashboard() {
 
@@ -3390,9 +2903,6 @@ function loadDashboard() {
       Memuat data...
     </div>
   `;
-
-
-  
 
   google.script.run
 
@@ -3457,10 +2967,6 @@ function loadDashboard() {
     );
 }
 
-
-
-
-
 function changeDate(
   delta
 ) {
@@ -3499,7 +3005,6 @@ function changeDate(
 
   loadDashboard();
 }
-
 
 function renderDate() {
 
@@ -3544,14 +3049,6 @@ function renderDate() {
     date.getUTCFullYear();
 }
 
-
-
-
-
-
-
-
-
 function splitFodNames(value) {
   return String(value || '')
     .split(',')
@@ -3559,7 +3056,6 @@ function splitFodNames(value) {
     .filter(Boolean);
 }
 
- 
 function onDinasFilterChange() {
   const f = document.getElementById('fodFilter');
   if (f) {
@@ -3575,7 +3071,6 @@ function onFodFilterChange() {
 
 let fodFilterKey = '';
 
- 
 function syncFodFilter(fodMap) {
 
   const sel = document.getElementById('fodFilter');
@@ -3613,13 +3108,8 @@ function syncFodFilter(fodMap) {
 
   sel.value = names.indexOf(current) !== -1 ? current : 'ALL';
 
-   
   sel.style.display = names.length ? '' : 'none';
 }
-
-
-
-
 
 let followOperationalDay = true;
 
@@ -3627,7 +3117,6 @@ function todayUtcString() {
   return new Date().toISOString().slice(0, 10);
 }
 
- 
 function checkOperationalRollover() {
 
   if (
@@ -3656,10 +3145,6 @@ function startRolloverWatch() {
     }
   });
 }
-
-
-
-
 
 const CAL_MONTHS = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -3723,7 +3208,6 @@ function loadAvailableDates() {
       renderCalendar();
     })
     .withFailureHandler(function() {
-       
       calLoaded = true;
       calFailed = true;
       renderCalendar();
@@ -3810,7 +3294,6 @@ function renderCalendar() {
   pop.innerHTML = html;
 }
 
-
 function renderDashboard() {
 
   if (!dashboardData) {
@@ -3836,9 +3319,6 @@ function renderDashboard() {
     }
   );
 
-
-  
-
   master.activities.forEach(
     activity => {
 
@@ -3858,7 +3338,6 @@ function renderDashboard() {
             row.task ===
               activity.task
         );
-
 
       grouped[
         activity.dinas
@@ -3893,9 +3372,6 @@ function renderDashboard() {
     }
   );
 
-
-  
-
   const fodMap = {};
 
   DINAS_ORDER.forEach(
@@ -3916,7 +3392,6 @@ function renderDashboard() {
     }
   );
 
-
   syncFodFilter(fodMap);
 
   const fodSelected =
@@ -3926,7 +3401,6 @@ function renderDashboard() {
     DINAS_ORDER.filter(
       dinas => {
         if (fodSelected !== 'ALL') {
-           
           return splitFodNames(fodMap[dinas])
             .indexOf(fodSelected) !== -1;
         }
@@ -3934,20 +3408,15 @@ function renderDashboard() {
       }
     );
 
-
   let html =
     '<div class="dashboard-grid">';
 
-  
-
   let rows = [
     ['PS1', 'PS2'],
-    ['PS3', 'PJ'],
+    ['PS3', 'Reguler'],
     ['PF1', 'PF2'],
     ['MA', 'MB']
   ];
-
-  
 
   if (fodSelected !== 'ALL') {
     rows = [];
@@ -4001,10 +3470,6 @@ function renderDashboard() {
   );
 }
 
-
-
-
-
 function getDinasProgressPercent(dinas, tasks, dailyRows) {
   const activeTasks = Array.isArray(tasks) ? tasks : [];
   if (!activeTasks.length) return 0;
@@ -4021,7 +3486,6 @@ function getDinasProgressPercent(dinas, tasks, dailyRows) {
 
   return Math.round(completed / activeTasks.length * 100);
 }
-
 
 function buildDinasCard(
   dinas,
@@ -4055,7 +3519,7 @@ function buildDinasCard(
         </div>
   `;
 
-  if (dinas === 'PJ') {
+  if (dinas === 'Reguler') {
     const pjNames = String(fod || '')
       .split(',')
       .map(function(x) { return x.trim(); })
@@ -4155,9 +3619,8 @@ function buildDinasCard(
   return html;
 }
 
-
 /* =====================================================
-   TUGAS PJ
+   TUGAS REGULER
    ===================================================== */
 
 function buildPJCard_UNUSED() {
@@ -4173,11 +3636,11 @@ function buildPJCard_UNUSED() {
 
         <div>
           <div class="quote-title">
-            Tugas PJ
+            Tugas Reguler
           </div>
 
           <div class="quote-subtitle">
-            Penanggung jawab tugas PJ
+            Penanggung jawab tugas Reguler
           </div>
         </div>
 
@@ -4186,15 +3649,12 @@ function buildPJCard_UNUSED() {
       <textarea
         id="quoteInput"
         class="quote-input"
-        placeholder="Pilih PJ"
+        placeholder="Pilih FoD"
         oninput="kataHariIni = this.value"></textarea>
 
     </div>
   `;
 }
-
-
-
 
 function buildTaskRow(
   task,
@@ -4242,7 +3702,6 @@ function buildTaskRow(
         )}
       </div>
 
-
       <div>
 
         <select
@@ -4285,10 +3744,6 @@ function buildTaskRow(
 
   `;
 }
-
-
-
-
 
 function refreshDinasProgressRing(dinas) {
 
@@ -4348,18 +3803,12 @@ function refreshDinasProgressRing(dinas) {
     });
 }
 
-
-
-
-
 function handleStatusChange(
   dinas,
   rowNumber,
   status,
   element
 ) {
-
-  
 
   element.classList.remove(
     'done',
@@ -4373,21 +3822,15 @@ function handleStatusChange(
     getStatusClass(status)
   );
 
-
   element.dataset.status =
     status;
 
   const taskName =
     element.dataset.task || '';
 
-  
-
   if (element.blur) {
     element.blur();
   }
-
-
-  
 
   const row =
     dashboardData.daily.rows.find(
@@ -4401,23 +3844,17 @@ function handleStatusChange(
       status;
   }
 
-
   updateProgress(
     dashboardData.daily.rows,
     dashboardData.master.activities
   );
 
-  
   refreshDinasProgressRing(dinas);
-
-
-  
 
   const key =
     currentDate +
     '|' +
     rowNumber;
-
 
   if (
     !saveSequences[key]
@@ -4427,21 +3864,17 @@ function handleStatusChange(
 
   saveSequences[key]++;
 
-
   const seq =
     saveSequences[key];
-
 
   clearTimeout(
     saveTimers[key]
   );
 
-
   setSaveStatus(
     'Saving...',
     'saving'
   );
-
 
   markLocalWrite();
 
@@ -4464,10 +3897,6 @@ function handleStatusChange(
     );
 }
 
-
-
-
-
 function saveTaskWithRetry(
   key,
   seq,
@@ -4484,7 +3913,6 @@ function saveTaskWithRetry(
   ) {
     return;
   }
-
 
   google.script.run
 
@@ -4518,7 +3946,6 @@ function saveTaskWithRetry(
           return;
         }
 
-
         if (
           retry < 3
         ) {
@@ -4527,7 +3954,6 @@ function saveTaskWithRetry(
             'Failed, retrying...',
             'failed'
           );
-
 
           setTimeout(
             function() {
@@ -4570,16 +3996,12 @@ function saveTaskWithRetry(
     );
 }
 
-
-
-
-
 function handlePJFoDChange(slot, value) {
   if (!dashboardData) return;
   markLocalWrite();
 
   const pjRows = (dashboardData.daily.rows || [])
-    .filter(function(r) { return r.dinas === 'PJ'; });
+    .filter(function(r) { return r.dinas === 'Reguler'; });
 
   let current = '';
   if (pjRows.length) current = pjRows[0].fod || '';
@@ -4627,7 +4049,6 @@ function handleFoDChange(
     'saving'
   );
 
-
   google.script.run
 
     .withSuccessHandler(
@@ -4644,12 +4065,10 @@ function handleFoDChange(
               r.fod = fod
           );
 
-
         setSaveStatus(
           '✓ Saved automatically',
           'saved'
         );
-
 
         renderDashboard();
 
@@ -4680,7 +4099,6 @@ function handleFoDChange(
     );
 }
 
-
 function retryFoD(
   dinas,
   fod,
@@ -4698,7 +4116,6 @@ function retryFoD(
 
     return;
   }
-
 
   setTimeout(
     function() {
@@ -4719,12 +4136,10 @@ function retryFoD(
                   r.fod = fod
               );
 
-
             setSaveStatus(
               '✓ Saved automatically',
               'saved'
             );
-
 
             renderDashboard();
 
@@ -4758,22 +4173,16 @@ function retryFoD(
   );
 }
 
-
-
-
-
 function handleReminderInput() {
 
   clearTimeout(
     reminderTimer
   );
 
-
   setSaveStatus(
     'Saving...',
     'saving'
   );
-
 
   reminderTimer =
     setTimeout(
@@ -4790,7 +4199,6 @@ function handleReminderInput() {
       600
     );
 }
-
 
 function saveReminderWithRetry(
   text,
@@ -4821,7 +4229,6 @@ function saveReminderWithRetry(
             'Failed, retrying...',
             'failed'
           );
-
 
           setTimeout(
             function() {
@@ -4856,10 +4263,6 @@ function saveReminderWithRetry(
     );
 }
 
-
-
-
-
 function updateProgress(
   dailyRows,
   activities
@@ -4867,7 +4270,6 @@ function updateProgress(
 
   let total = 0;
   let completed = 0;
-
 
   activities.forEach(
     activity => {
@@ -4880,9 +4282,7 @@ function updateProgress(
         return;
       }
 
-
       total++;
-
 
       const row =
         dailyRows.find(
@@ -4892,7 +4292,6 @@ function updateProgress(
             r.task ===
               activity.task
         );
-
 
       if (
         row &&
@@ -4910,7 +4309,6 @@ function updateProgress(
     }
   );
 
-
   const percent =
     total === 0
       ? 0
@@ -4919,7 +4317,6 @@ function updateProgress(
           total *
           100
         );
-
 
   const bar =
     document.getElementById(
@@ -4931,18 +4328,14 @@ function updateProgress(
       'progressPercent'
     );
 
-
   percentEl.textContent =
     percent + '%';
-
 
   bar.style.width =
     percent + '%';
 
-
   bar.className =
     'progress-bar';
-
 
   if (
     percent === 100
@@ -4981,16 +4374,11 @@ function updateProgress(
   }
 }
 
-
-
-
-
 function isTaskForCurrentDate(
   hari,
   task
 ) {
 
-   
   if (
     task &&
     currentDate &&
@@ -5002,15 +4390,12 @@ function isTaskForCurrentDate(
     }
   }
 
-
   const value =
     String(hari || '').trim();
-
 
   if (!value) {
     return true;
   }
-
 
   if (
     value.toLowerCase() ===
@@ -5019,8 +4404,6 @@ function isTaskForCurrentDate(
     return true;
   }
 
-
-   
   const specific =
     value.match(
       /^tanggal\s+(\d{4}-\d{2}-\d{2}(?:\s*,\s*\d{4}-\d{2}-\d{2})*)$/i
@@ -5033,10 +4416,8 @@ function isTaskForCurrentDate(
       .indexOf(currentDate) !== -1;
   }
 
-
   const parts =
     currentDate.split('-');
-
 
   const date =
     new Date(
@@ -5046,7 +4427,6 @@ function isTaskForCurrentDate(
         Number(parts[2])
       )
     );
-
 
   const names = [
     'minggu',
@@ -5058,12 +4438,10 @@ function isTaskForCurrentDate(
     'sabtu'
   ];
 
-
   const today =
     names[
       date.getUTCDay()
     ];
-
 
   const allowed =
     value
@@ -5073,15 +4451,10 @@ function isTaskForCurrentDate(
           x.trim().toLowerCase()
       );
 
-
   return allowed.includes(
     today
   );
 }
-
-
-
-
 
 function getStatusClass(
   status
@@ -5106,10 +4479,6 @@ function getStatusClass(
   }
 }
 
-
-
-
-
 function setSaveStatus(
   text,
   type
@@ -5124,7 +4493,6 @@ function setSaveStatus(
     return;
   }
 
-
   el.textContent =
     text;
 
@@ -5132,11 +4500,6 @@ function setSaveStatus(
     'save-status ' +
     (type || '');
 }
-
-
-
-
-
 
 const LIVE_POLL_MS = 8000;
 const LIVE_FOCUS_GRACE_MS = 15000;
@@ -5149,7 +4512,7 @@ const TASK_EDITABLE_DINAS = [
   'PF2',
   'MA',
   'MB',
-  'PJ'
+  'Reguler'
 ];
 
 let liveVersion = '';
@@ -5159,8 +4522,6 @@ let localWriteUntil = 0;
 let lastLiveKey = '';
 let lastSelectFocusAt = 0;
 
-
- 
 function isWeekendCurrentDate() {
 
   if (!currentDate) {
@@ -5177,14 +4538,12 @@ function isWeekendCurrentDate() {
   return day === 0 || day === 6;
 }
 
-
 function isPjHoliday(dinas) {
 
-  return dinas === 'PJ' &&
+  return dinas === 'Reguler' &&
     !(dashboardData && dashboardData.isPast) &&
     isWeekendCurrentDate();
 }
-
 
 function isActivityForCurrentDate(activity) {
 
@@ -5195,14 +4554,12 @@ function isActivityForCurrentDate(activity) {
   return isTaskForCurrentDate(activity.hari, activity.task);
 }
 
-
 function isEditableDinas(dinas) {
 
   if (isPjHoliday(dinas)) {
     return false;
   }
 
-   
   if (dashboardData && dashboardData.isPast) {
     return false;
   }
@@ -5210,10 +4567,25 @@ function isEditableDinas(dinas) {
   return TASK_EDITABLE_DINAS.indexOf(dinas) !== -1;
 }
 
-
-
-
 function normalizeViewData(data) {
+
+  
+
+  if (data && data.daily && data.daily.rows) {
+    data.daily.rows.forEach(function(r) {
+      if (r.dinas === 'PJ') {
+        r.dinas = 'Reguler';
+      }
+    });
+  }
+
+  if (data && data.master && data.master.activities) {
+    data.master.activities.forEach(function(a) {
+      if (a.dinas === 'PJ') {
+        a.dinas = 'Reguler';
+      }
+    });
+  }
 
   if (data && data.isPast && data.master && data.daily) {
 
@@ -5235,13 +4607,11 @@ function normalizeViewData(data) {
   return data;
 }
 
-
 function markLocalWrite(ms) {
 
   localWriteUntil =
     Date.now() + (ms || 8000);
 }
-
 
 function buildLiveKey(data) {
 
@@ -5251,7 +4621,6 @@ function buildLiveKey(data) {
     data.daily.rows
   ]);
 }
-
 
 function isAnyModalOpen() {
 
@@ -5266,7 +4635,6 @@ function isAnyModalOpen() {
     return !!el && el.style.display === 'flex';
   });
 }
-
 
 function isUserBusyWithControl() {
 
@@ -5287,7 +4655,6 @@ function isUserBusyWithControl() {
   return isAnyModalOpen();
 }
 
-
 let masterEditOpened = false;
 
 function openMasterSheet() {
@@ -5304,7 +4671,6 @@ function openMasterSheet() {
 
   window.open(url, '_blank', 'noopener');
 }
-
 
 function startLivePolling() {
 
@@ -5361,7 +4727,6 @@ function startLivePolling() {
     setInterval(pollLive, LIVE_POLL_MS);
 }
 
-
 function pollLive() {
 
   if (document.hidden || currentWorkspace !== 'task') {
@@ -5407,7 +4772,6 @@ function pollLive() {
     .getLiveVersion();
 }
 
-
 function fetchLiveData(requestedDate) {
 
   google.script.run
@@ -5428,7 +4792,6 @@ function fetchLiveData(requestedDate) {
     .getLiveData(requestedDate);
 }
 
-
 function applyLiveData(data, requestedDate) {
 
   if (
@@ -5438,8 +4801,6 @@ function applyLiveData(data, requestedDate) {
   ) {
     return;
   }
-
-  
 
   if (
     Date.now() < localWriteUntil ||
@@ -5481,8 +4842,6 @@ function applyLiveData(data, requestedDate) {
   );
 }
 
-
- 
 function applyFullData(data) {
 
   if (!data || data.date !== currentDate) {
@@ -5502,7 +4861,6 @@ function applyFullData(data) {
   renderDashboard();
 }
 
-
 function refreshLiveNow() {
 
   if (liveBusy || !currentDate) {
@@ -5516,14 +4874,8 @@ function refreshLiveNow() {
   fetchLiveData(currentDate);
 }
 
-
-
-
-
 let addTaskDinas = '';
 let addTaskSaving = false;
-
-
 
 const TASK_TEMPLATES = {
   MA: [
@@ -5547,7 +4899,6 @@ const TASK_TEMPLATES = {
     }
   ]
 };
-
 
 function renderTaskTemplates(dinas) {
 
@@ -5584,7 +4935,6 @@ function renderTaskTemplates(dinas) {
   box.style.display = 'block';
 }
 
-
 function getSelectedTemplateTasks() {
 
   const templates = TASK_TEMPLATES[addTaskDinas] || [];
@@ -5597,7 +4947,6 @@ function getSelectedTemplateTasks() {
     return templates[Number(cb.value)].task;
   });
 }
-
 
 function updateTemplatePreview() {
 
@@ -5645,7 +4994,6 @@ function openAddTask(dinas) {
   document.getElementById('addTaskName').focus();
 }
 
-
 function closeAddTask() {
 
   const modal = document.getElementById('addTaskModal');
@@ -5655,7 +5003,6 @@ function closeAddTask() {
   }
 }
 
-
 function onEveryDayToggle(source) {
 
   const every =
@@ -5664,7 +5011,6 @@ function onEveryDayToggle(source) {
   const today =
     document.getElementById('addTaskToday');
 
-   
   if (source === every && every.checked) {
     today.checked = false;
   }
@@ -5697,7 +5043,6 @@ function onEveryDayToggle(source) {
       );
     });
 }
-
 
 function saveNewTask() {
 
@@ -5801,10 +5146,6 @@ function saveNewTask() {
     );
 }
 
-
-
-
-
 let pendingDelete = null;
 let deleteTaskSaving = false;
 
@@ -5830,10 +5171,8 @@ function openDeleteTask(button) {
 
   document.getElementById('deleteTaskModal').style.display = 'flex';
 
-   
   document.getElementById('deleteTaskNo').focus();
 }
-
 
 function closeDeleteTask() {
 
@@ -5845,7 +5184,6 @@ function closeDeleteTask() {
 
   pendingDelete = null;
 }
-
 
 function confirmDeleteTask() {
 
@@ -5904,10 +5242,6 @@ function confirmDeleteTask() {
       target.task
     );
 }
-
-
-
-
 
 let dragState = null;
 let taskOrderSaving = false;
@@ -5977,7 +5311,6 @@ function initTaskDrag() {
   document.addEventListener('pointercancel', cancelTaskDrag);
   window.addEventListener('blur', cancelTaskDrag);
 }
-
 
 function onTaskDragMove(e) {
 
@@ -6067,7 +5400,6 @@ function onTaskDragMove(e) {
   });
 }
 
-
 function resetTaskDragVisual(s) {
 
   document.body.classList.remove('task-dragging');
@@ -6078,7 +5410,6 @@ function resetTaskDragVisual(s) {
     r.style.transform = '';
   });
 }
-
 
 function cancelTaskDrag() {
 
@@ -6095,7 +5426,6 @@ function cancelTaskDrag() {
     markLocalWrite(1000);
   }
 }
-
 
 function onTaskDragEnd() {
 
@@ -6138,7 +5468,6 @@ function onTaskDragEnd() {
   saveTaskOrder(dinas, names);
 }
 
-
 function applyLocalReorder(dinas, names) {
 
   if (!dashboardData) {
@@ -6175,7 +5504,6 @@ function applyLocalReorder(dinas, names) {
 
   lastLiveKey = buildLiveKey(dashboardData);
 }
-
 
 function saveTaskOrder(dinas, names) {
 
@@ -6225,10 +5553,6 @@ function saveTaskOrder(dinas, names) {
     );
 }
 
-
-
-
-
 let firstLoadDone = false;
 
 function onFirstDashboardLoad() {
@@ -6239,15 +5563,10 @@ function onFirstDashboardLoad() {
 
   firstLoadDone = true;
 
-   
   refreshArchiveStatus();
 
   setTimeout(prefetchMonitoring, 800);
 }
-
-
-
-
 
 const ARCHIVE_MONTH_NAMES = [
   'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -6427,9 +5746,6 @@ function confirmDeleteArchive() {
     );
 }
 
-
-
-
 function showError(
   message
 ) {
@@ -6455,10 +5771,6 @@ function showError(
     </div>
   `;
 }
-
-
-
-
 
 function escapeHtml(
   value
@@ -6489,7 +5801,6 @@ function escapeHtml(
   );
 }
 
-
 function escapeJs(
   value
 ) {
@@ -6507,13 +5818,9 @@ function escapeJs(
   );
 }
 
-
-
-
-
  
 function dinasLabel(d) {
-  return d === 'PJ' ? 'Reguler' : d;
+  return d;
 }
 
 const DINAS_ORDER = [
@@ -6524,7 +5831,7 @@ const DINAS_ORDER = [
   'PF2',
   'MA',
   'MB',
-  'PJ'
+  'Reguler'
 ];
 
 </script>
