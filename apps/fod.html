@@ -327,6 +327,7 @@ body {
 .pf2 { background: #effbfc; border-color: #c5e8eb; }
 .ma { background: #fffbed; border-color: #eadca8; }
 .mb { background: #fff2f7; border-color: #eccbd9; }
+.reguler { background: #f4f6f8; border-color: #d5dde7; }
 
 .card-header {
   padding: 13px 14px;
@@ -1795,7 +1796,7 @@ body.task-dragging * {
     <option value="PF2">PF2</option>
     <option value="MA">MA</option>
     <option value="MB">MB</option>
-    <option value="PJ">Reguler</option>
+    <option value="Reguler">Reguler</option>
   </select>
   <select
     id="fodFilter"
@@ -3412,7 +3413,7 @@ function renderDashboard() {
 
   let rows = [
     ['PS1', 'PS2'],
-    ['PS3', 'PJ'],
+    ['PS3', 'Reguler'],
     ['PF1', 'PF2'],
     ['MA', 'MB']
   ];
@@ -3518,7 +3519,7 @@ function buildDinasCard(
         </div>
   `;
 
-  if (dinas === 'PJ') {
+  if (dinas === 'Reguler') {
     const pjNames = String(fod || '')
       .split(',')
       .map(function(x) { return x.trim(); })
@@ -3619,7 +3620,7 @@ function buildDinasCard(
 }
 
 /* =====================================================
-   TUGAS PJ
+   TUGAS REGULER
    ===================================================== */
 
 function buildPJCard_UNUSED() {
@@ -3635,11 +3636,11 @@ function buildPJCard_UNUSED() {
 
         <div>
           <div class="quote-title">
-            Tugas PJ
+            Tugas Reguler
           </div>
 
           <div class="quote-subtitle">
-            Penanggung jawab tugas PJ
+            Penanggung jawab tugas Reguler
           </div>
         </div>
 
@@ -3648,7 +3649,7 @@ function buildPJCard_UNUSED() {
       <textarea
         id="quoteInput"
         class="quote-input"
-        placeholder="Pilih PJ"
+        placeholder="Pilih FoD"
         oninput="kataHariIni = this.value"></textarea>
 
     </div>
@@ -4000,7 +4001,7 @@ function handlePJFoDChange(slot, value) {
   markLocalWrite();
 
   const pjRows = (dashboardData.daily.rows || [])
-    .filter(function(r) { return r.dinas === 'PJ'; });
+    .filter(function(r) { return r.dinas === 'Reguler'; });
 
   let current = '';
   if (pjRows.length) current = pjRows[0].fod || '';
@@ -4511,7 +4512,7 @@ const TASK_EDITABLE_DINAS = [
   'PF2',
   'MA',
   'MB',
-  'PJ'
+  'Reguler'
 ];
 
 let liveVersion = '';
@@ -4539,7 +4540,7 @@ function isWeekendCurrentDate() {
 
 function isPjHoliday(dinas) {
 
-  return dinas === 'PJ' &&
+  return dinas === 'Reguler' &&
     !(dashboardData && dashboardData.isPast) &&
     isWeekendCurrentDate();
 }
@@ -4567,6 +4568,24 @@ function isEditableDinas(dinas) {
 }
 
 function normalizeViewData(data) {
+
+  
+
+  if (data && data.daily && data.daily.rows) {
+    data.daily.rows.forEach(function(r) {
+      if (r.dinas === 'PJ') {
+        r.dinas = 'Reguler';
+      }
+    });
+  }
+
+  if (data && data.master && data.master.activities) {
+    data.master.activities.forEach(function(a) {
+      if (a.dinas === 'PJ') {
+        a.dinas = 'Reguler';
+      }
+    });
+  }
 
   if (data && data.isPast && data.master && data.daily) {
 
@@ -5801,7 +5820,7 @@ function escapeJs(
 
  
 function dinasLabel(d) {
-  return d === 'PJ' ? 'Reguler' : d;
+  return d;
 }
 
 const DINAS_ORDER = [
@@ -5812,7 +5831,7 @@ const DINAS_ORDER = [
   'PF2',
   'MA',
   'MB',
-  'PJ'
+  'Reguler'
 ];
 
 </script>
