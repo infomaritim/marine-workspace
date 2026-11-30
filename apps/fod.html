@@ -1367,6 +1367,23 @@ body.task-dragging * {
 }
 
 
+ 
+.monitoring-workspace.swh-direct .monitoring-toolbar {
+  display: none;
+}
+
+.monitoring-workspace.swh-direct .monitoring-frame-wrap {
+  height: 100vh;
+  min-height: 650px;
+}
+
+.monitoring-workspace.swh-direct .monitoring-frame-swh {
+  width: 100%;
+  height: 100%;
+  transform: none;
+  transform-origin: top left;
+}
+
 .monitoring-workspace.marine-guidance-direct .monitoring-frame-wrap {
   height: calc(100vh - 42px);
   min-height: 650px;
@@ -2084,56 +2101,14 @@ width: 100%;
       </button>
 
 
-      <div class="sidebar-section-title">Direct Link</div>
-
       <button
-        id="menuBriefing"
+        id="menuGIFGenerator"
         class="sidebar-menu-button"
-        title="File Briefing"
-        onclick="openBriefing()">
+        title="GIF Generator"
+        onclick="showWorkspace('swhGenerator')">
 
-        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span>
-        <span class="sidebar-menu-text">File Briefing</span>
-
-      </button>
-      <button
-        id="menuMarineGuidance"
-        class="sidebar-menu-button direct-link-button"
-        title="Marine Guidance"
-        onclick="openDirectLink(MARINE_GUIDANCE_EDIT_URL)">
-
-        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></span>
-        <span class="sidebar-menu-text">Marine Guidance</span>
-
-      </button>
-
-      <button
-        class="sidebar-menu-button direct-link-button"
-        title="MeteoFactory"
-        onclick="openDirectLink('http://192.168.222.45/#/')">
-
-        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
-        <span class="sidebar-menu-text">MeteoFactory</span>
-
-      </button>
-
-      <button
-        class="sidebar-menu-button direct-link-button"
-        title="MFStudio"
-        onclick="openDirectLink('https://api-maritim.bmkg.go.id/met/studio/')">
-
-        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
-        <span class="sidebar-menu-text">MFStudio</span>
-
-      </button>
-
-      <button
-        class="sidebar-menu-button direct-link-button"
-        title="Otomatisasi PTSP"
-        onclick="openDirectLink('https://api-maritim.bmkg.go.id/met/cuaca-rute/')">
-
-        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></span>
-        <span class="sidebar-menu-text">Otomatisasi PTSP</span>
+        <span class="sidebar-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg></span>
+        <span class="sidebar-menu-text">GIF Generator</span>
 
       </button>
 
@@ -2302,7 +2277,7 @@ width: 100%;
     <option value="PF2">PF2</option>
     <option value="MA">MA</option>
     <option value="MB">MB</option>
-    <option value="PJ">PJ</option>
+    <option value="PJ">Reguler</option>
   </select>
   <select
     id="fodFilter"
@@ -2749,12 +2724,20 @@ const MONITORING_CONFIG = {
     title: 'Rekap Kec. Kapal',
     direct: true
   },
+  swhGenerator: {
+    key: 'swhGenerator',
+    title: 'GIF Generator',
+    direct: true
+  },
   marineGuidance: {
     key: 'marineGuidance',
     title: 'Marine Guidance',
     direct: true
   }
 };
+
+const SWH_GENERATOR_URL =
+  'https://script.google.com/macros/s/AKfycbw_AgBS8Di9iYxFpQneQ5CpVXmY_wao8qDxDx8qnOsgPXNDqPKUKN5HHPhar8pggM-rog/exec';
 
 const PPT_BRIEFING_URL =
   'https://docs.google.com/presentation/d/19bSiu_AYQqIF3rI4JnlODNpfbVD-F4Mi/edit?usp=sharing&ouid=117535660510936955251&rtpof=true&sd=true';
@@ -2764,13 +2747,6 @@ const MARINE_GUIDANCE_EMBED_URL =
 
 const MARINE_GUIDANCE_EDIT_URL =
   'https://docs.google.com/presentation/d/19bSiu_AYQqIF3rI4JnlODNpfbVD-F4Mi/edit?usp=sharing&ouid=117535660510936955251&rtpof=true&sd=true';
-
-const PJ_FOD_OPTIONS = [
-  'Fitri',
-  'Furqon',
-  'Ryan',
-  'Wilmar'
-];
 
 const BRIEFING_URL =
   'https://docs.google.com/presentation/d/1rt07WxfFkarKWsxxVSmUMa9XclEp4lVFe6PXQF7qSEg/edit?slide=id.g3b1c0bfed47_26_0#slide=id.g3b1c0bfed47_26_0';
@@ -2829,10 +2805,13 @@ function showWorkspace(workspace) {
     document.getElementById('menuLogbookIsu');
 
 
+  const swhGeneratorMenu =
+    document.getElementById('menuGIFGenerator');
+
   const briefingMenu =
     document.getElementById('menuBriefing');
 
-  [taskMenu, synergieMenu, uptMenu, mfstudioMenu, diseminasiMenu, robMenu, bencanaMenu, isuMenu, rekapKapalMenu, briefingMenu]
+  [taskMenu, synergieMenu, uptMenu, mfstudioMenu, diseminasiMenu, robMenu, bencanaMenu, isuMenu, rekapKapalMenu, swhGeneratorMenu, briefingMenu]
     .forEach(function(button) {
       if (button) {
         button.classList.remove('active');
@@ -2846,6 +2825,7 @@ function showWorkspace(workspace) {
     taskWorkspace.style.display = 'block';
     monitoringWorkspace.style.display = 'none';
     monitoringWorkspace.classList.remove('rekap-direct');
+    monitoringWorkspace.classList.remove('swh-direct');
     monitoringWorkspace.classList.remove('marine-guidance-direct');
 
     taskMenu.classList.add('active');
@@ -2884,6 +2864,11 @@ function showWorkspace(workspace) {
   );
 
   monitoringWorkspace.classList.toggle(
+    'swh-direct',
+    workspace === 'swhGenerator'
+  );
+
+  monitoringWorkspace.classList.toggle(
     'marine-guidance-direct',
     workspace === 'marineGuidance'
   );
@@ -2897,7 +2882,8 @@ function showWorkspace(workspace) {
     refreshButton.style.display =
       (workspace === 'rekapKapal' ||
        workspace === 'bencanaMaritim' ||
-       workspace === 'isuMaritim') ? 'none' : 'inline-block';
+       workspace === 'isuMaritim' ||
+       workspace === 'swhGenerator') ? 'none' : 'inline-block';
   }
 
   if (marineGuidanceEditButton) {
@@ -2923,6 +2909,8 @@ function showWorkspace(workspace) {
   } else if (workspace === 'rekapKapal') {
     rekapKapalMenu.classList.add('active');
   } else if (workspace === 'marineGuidance') {
+  } else if (workspace === 'swhGenerator') {
+    swhGeneratorMenu.classList.add('active');
   }
 
   document.getElementById('monitoringTitle').textContent =
@@ -2948,6 +2936,7 @@ const monitoringFrames = {};
 let monitoringPrefetchStarted = false;
 
 const MONITORING_DIRECT_URLS = {
+  swhGenerator: SWH_GENERATOR_URL,
   marineGuidance: MARINE_GUIDANCE_EMBED_URL,
   rekapKapal: REKAP_KAPAL_DIRECT_URL,
   bencanaMaritim: LOGBOOK_BENCANA_URL,
@@ -3058,6 +3047,9 @@ function renderMonitoring(workspace, result) {
   if (workspace === 'marineGuidance') {
     url = MARINE_GUIDANCE_EMBED_URL;
     extraClass = 'monitoring-frame-marine-guidance';
+  } else if (workspace === 'swhGenerator') {
+    url = SWH_GENERATOR_URL;
+    extraClass = 'monitoring-frame-swh';
   } else if (workspace === 'mfstudio') {
     extraClass = 'monitoring-frame-mfstudio';
   }
@@ -3245,7 +3237,8 @@ function refreshMonitoring() {
     currentWorkspace === 'task' ||
     currentWorkspace === 'rekapKapal' ||
     currentWorkspace === 'bencanaMaritim' ||
-    currentWorkspace === 'isuMaritim'
+    currentWorkspace === 'isuMaritim' ||
+    currentWorkspace === 'swhGenerator'
   ) {
     return;
   }
@@ -4055,7 +4048,7 @@ function buildDinasCard(
           </div>
 
           <div class="card-title">
-            ${escapeHtml(dinas)}
+            ${escapeHtml(dinasLabel(dinas))}
             <span style="font-weight:500;">—</span>
             <span style="font-weight:700;">${escapeHtml(fod || 'Belum dipilih')}</span>
           </div>
@@ -4074,15 +4067,15 @@ function buildDinasCard(
     html += `
         <div class="pj-fod-selects">
           <select class="fod-select pj-fod-select" onchange="handlePJFoDChange(1, this.value)">
-            <option value="">PJ1</option>
-            ${PJ_FOD_OPTIONS.map(function(name) {
+            <option value="">FoD 1</option>
+            ${fods.map(function(name) {
               return `<option value="${escapeHtml(name)}" ${name === pj1 ? 'selected' : ''}>${escapeHtml(name)}</option>`;
             }).join('')}
           </select>
 
           <select class="fod-select pj-fod-select" onchange="handlePJFoDChange(2, this.value)">
-            <option value="">PJ2</option>
-            ${PJ_FOD_OPTIONS.map(function(name) {
+            <option value="">FoD 2</option>
+            ${fods.map(function(name) {
               return `<option value="${escapeHtml(name)}" ${name === pj2 ? 'selected' : ''}>${escapeHtml(name)}</option>`;
             }).join('')}
           </select>
@@ -4148,8 +4141,8 @@ function buildDinasCard(
         <button
           type="button"
           class="add-task-btn"
-          data-tip="Menambahkan tugas untuk ${escapeHtml(dinas)}"
-          aria-label="Menambahkan tugas untuk ${escapeHtml(dinas)}"
+          data-tip="Menambahkan tugas untuk ${escapeHtml(dinasLabel(dinas))}"
+          aria-label="Menambahkan tugas untuk ${escapeHtml(dinasLabel(dinas))}"
           onclick="openAddTask('${escapeJs(dinas)}')">+</button>
       </div>
     `;
@@ -4330,7 +4323,7 @@ function refreshDinasProgressRing(dinas) {
           ? title.childNodes[0].textContent.trim()
           : '';
 
-      if (titleDinas !== dinas) return;
+      if (titleDinas !== dinasLabel(dinas)) return;
 
       const ring =
         card.querySelector('.dinas-progress-ring');
@@ -4599,7 +4592,7 @@ function handlePJFoDChange(slot, value) {
   if (slot === 2) fod2 = String(value || '').trim();
 
   if (fod1 && fod2 && fod1 === fod2) {
-    setSaveStatus('PJ1 dan PJ2 tidak boleh sama', 'failed');
+    setSaveStatus('FoD 1 dan FoD 2 tidak boleh sama', 'failed');
     renderDashboard();
     return;
   }
@@ -5623,7 +5616,7 @@ function openAddTask(dinas) {
   addTaskSaving = false;
 
   document.getElementById('addTaskTitle').textContent =
-    'Tambah tugas ' + dinas;
+    'Tambah tugas ' + dinasLabel(dinas);
 
   document.getElementById('addTaskName').value = '';
   document.getElementById('addTaskError').textContent = '';
@@ -6517,6 +6510,11 @@ function escapeJs(
 
 
 
+
+ 
+function dinasLabel(d) {
+  return d === 'PJ' ? 'Reguler' : d;
+}
 
 const DINAS_ORDER = [
   'PS1',
