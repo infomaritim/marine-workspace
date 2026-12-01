@@ -941,7 +941,7 @@ body.task-dragging * {
   margin-left: 6px;
 }
 
-/* ===== Halaman GIF Generator (unduh aplikasi) ===== */
+ 
 .gif-page {
   --navy: #0B2E4F;
   --teal: #0E7C86;
@@ -2229,8 +2229,8 @@ const MONITORING_CONFIG = {
   }
 };
 
-/* GIF Generator: render maritim.bmkg.go.id hanya bisa diakses dari IP Indonesia,
-   jadi Apps Script tidak bisa. Menu ini menampilkan halaman unduh aplikasi. */
+
+
 const GIF_GENERATOR_DOWNLOAD_URL =
   'https://drive.google.com/file/d/17eu3w1bxOmJMBpbjqNVidU0xjnvG-rB7/view?usp=sharing';
 
@@ -4573,9 +4573,8 @@ function normalizeDinasCode(value) {
 
 function normalizeViewData(data) {
 
-  /* Data lama (sheet harian sebelum Desember 2026) masih memakai kode "PJ"
-     atau penulisan kapital "REGULER"; samakan menjadi "Reguler" dan
-     sembunyikan dinas yang tidak digunakan lagi (PS3, PF1, PF2). */
+  
+
   if (data && data.daily && data.daily.rows) {
     data.daily.rows = data.daily.rows
       .map(function(r) {
@@ -5829,7 +5828,7 @@ function escapeJs(
   );
 }
 
-/* Nama tampilan dinas. Kode internal sekarang sama dengan nama tampilan. */
+ 
 function dinasLabel(d) {
   return d;
 }
