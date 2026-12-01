@@ -322,9 +322,6 @@ body {
 
 .ps1 { background: #f0f7ff; border-color: #c5def5; }
 .ps2 { background: #f1faf5; border-color: #c7e7d2; }
-.ps3 { background: #f7f2ff; border-color: #dcccf5; }
-.pf1 { background: #fff7ed; border-color: #f2d4b2; }
-.pf2 { background: #effbfc; border-color: #c5e8eb; }
 .ma { background: #fffbed; border-color: #eadca8; }
 .mb { background: #fff2f7; border-color: #eccbd9; }
 .reguler { background: #f4f6f8; border-color: #d5dde7; }
@@ -1791,9 +1788,6 @@ body.task-dragging * {
 
     <option value="PS1">PS1</option>
     <option value="PS2">PS2</option>
-    <option value="PS3">PS3</option>
-    <option value="PF1">PF1</option>
-    <option value="PF2">PF2</option>
     <option value="MA">MA</option>
     <option value="MB">MB</option>
     <option value="Reguler">Reguler</option>
@@ -3323,6 +3317,7 @@ function renderDashboard() {
     activity => {
 
       if (
+        !grouped[activity.dinas] ||
         !isActivityForCurrentDate(
           activity
         )
@@ -3413,9 +3408,8 @@ function renderDashboard() {
 
   let rows = [
     ['PS1', 'PS2'],
-    ['PS3', 'Reguler'],
-    ['PF1', 'PF2'],
-    ['MA', 'MB']
+    ['MA', 'MB'],
+    ['Reguler']
   ];
 
   if (fodSelected !== 'ALL') {
@@ -4275,6 +4269,7 @@ function updateProgress(
     activity => {
 
       if (
+        DINAS_ORDER.indexOf(activity.dinas) === -1 ||
         !isActivityForCurrentDate(
           activity
         )
@@ -4507,9 +4502,6 @@ const LIVE_FOCUS_GRACE_MS = 15000;
 const TASK_EDITABLE_DINAS = [
   'PS1',
   'PS2',
-  'PS3',
-  'PF1',
-  'PF2',
   'MA',
   'MB',
   'Reguler'
@@ -4567,24 +4559,39 @@ function isEditableDinas(dinas) {
   return TASK_EDITABLE_DINAS.indexOf(dinas) !== -1;
 }
 
+function normalizeDinasCode(value) {
+  const v = String(value || '').trim();
+  const upper = v.toUpperCase();
+  if (upper === 'PJ' || upper === 'REGULER') {
+    return 'Reguler';
+  }
+  return upper;
+}
+
 function normalizeViewData(data) {
 
   
 
   if (data && data.daily && data.daily.rows) {
-    data.daily.rows.forEach(function(r) {
-      if (r.dinas === 'PJ') {
-        r.dinas = 'Reguler';
-      }
-    });
+    data.daily.rows = data.daily.rows
+      .map(function(r) {
+        r.dinas = normalizeDinasCode(r.dinas);
+        return r;
+      })
+      .filter(function(r) {
+        return DINAS_ORDER.indexOf(r.dinas) !== -1;
+      });
   }
 
   if (data && data.master && data.master.activities) {
-    data.master.activities.forEach(function(a) {
-      if (a.dinas === 'PJ') {
-        a.dinas = 'Reguler';
-      }
-    });
+    data.master.activities = data.master.activities
+      .map(function(a) {
+        a.dinas = normalizeDinasCode(a.dinas);
+        return a;
+      })
+      .filter(function(a) {
+        return DINAS_ORDER.indexOf(a.dinas) !== -1;
+      });
   }
 
   if (data && data.isPast && data.master && data.daily) {
@@ -5826,9 +5833,6 @@ function dinasLabel(d) {
 const DINAS_ORDER = [
   'PS1',
   'PS2',
-  'PS3',
-  'PF1',
-  'PF2',
   'MA',
   'MB',
   'Reguler'
