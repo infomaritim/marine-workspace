@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<script src="../assets/config.js?v=4"></script>
-<script src="../assets/gas-bridge.js?v=4" data-app="skk"></script>
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -63,10 +61,10 @@
   .chip[aria-pressed=false] .n { color: var(--muted); font-weight: 500; }
   .chip[aria-pressed=false] .dot { background: transparent; }
   .chip[aria-pressed=true] { border-color: var(--c); box-shadow: inset 0 0 0 1px var(--c); }
-  //.tg { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line);
-        //font-size: 12.5px; cursor: pointer; user-select: none; }                                                                         
+  /* .tg { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line);
+        font-size: 12.5px; cursor: pointer; user-select: none; } */
   .tgrow { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); }
-  .tg { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; user-select: none; }       //Perubahan 09/11/2026
+  .tg { display: flex; align-items: center; gap: 7px; font-size: 12.5px; cursor: pointer; user-select: none; } /* Perubahan 09/11/2026 */
   .tg input { margin: 0; width: 15px; height: 15px; accent-color: var(--navy); }
 
   /* legenda */
@@ -293,7 +291,7 @@
     '<div>' + legendIcon(pm(GLYPH.onshore), '#5d6b76', true) + 'On Shore</div>' +
     '<div>' + legendIcon(pm(GLYPH.outlook), '#5d6b76', true) + 'Outlook 14 hari</div>' +
     '<div>' + legendIcon(UPT_MARK, UPT_COLOR, false) + 'UPT </div>' +
-    '<div>' + legendIcon(pm(GLYPH.pusat), PUSAT_COLOR, false) + 'Kantor pusat</div>';
+    '<div>' + legendIcon(pm(GLYPH.pusat), PUSAT_COLOR, false) + 'Kantor pusat</div>' +
     '<div><span style="flex:none;display:inline-block;width:16px;height:12px;border:2px solid #1d70b8;background:rgba(29,112,184,.25);border-radius:2px"></span>METOS</div>' +
     '<div><span style="flex:none;display:inline-block;width:16px;height:12px;border:2px solid #f28c28;background:rgba(242,140,40,.25);border-radius:2px"></span>WILPRO</div>';
     //'<div><span style="flex:none;display:inline-block;width:16px;height:12px;border:2px solid #1d70b8;background:rgba(29,112,184,.25);border-radius:2px"></span>Wilayah Laut Lepas (M)</div>' +      // ---------- penambahan09112026 ----------
